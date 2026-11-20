@@ -21,6 +21,7 @@ export default function handler(req, res) {
   // Sort by date descending and take 20 most recent
   if (Array.isArray(posts)) {
     posts = posts
+      .filter(function(p) { return p && (!p.status || p.status === 'approved' || p.status === 'published'); })
       .sort(function(a, b) { return new Date(b.date) - new Date(a.date); })
       .slice(0, 20);
   }

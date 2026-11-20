@@ -49,8 +49,8 @@ Things Claude can't do for you. Each item has clear steps and where to plug the 
 ---
 
 ## 4. Real Bank Account Details
-**Status:** Placeholder on donate page
-**Why:** Bank transfer section shows dummy GTBank / 0123456789
+**Status:** Placeholder removed from donate page; the card now asks donors to email for details
+**Why:** Bank transfer section used to show a dummy bank name and account number
 **Steps:**
 1. Decide which bank account receives BSF donations
 2. Get: Bank name, Account name, Account number

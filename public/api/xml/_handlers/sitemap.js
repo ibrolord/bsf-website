@@ -64,6 +64,7 @@ export default function handler(req, res) {
   if (Array.isArray(posts)) {
     posts.forEach(function (post) {
       if (!post || post.id === undefined || post.id === null || post.id === '') return;
+      if (post.status && post.status !== 'approved' && post.status !== 'published') return;
       xml += '  <url>\n';
       xml += '    <loc>' + escapeXml(buildBlogPostLoc(post.id)) + '</loc>\n';
       xml += '    <lastmod>' + escapeXml(post.date || today) + '</lastmod>\n';

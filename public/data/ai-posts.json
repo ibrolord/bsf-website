@@ -19,6 +19,7 @@
     "coverImageAlt": "Weekend Volunteer Lagos: Transform Lives through Tutoring & Support",
     "ogImage": "/api/og-image?title=Weekend+Volunteer+Lagos%3A+Transform+Lives+through+Tutoring+%26+Support&category=guide&author=Amara+Okafor&keyword=weekend+volunteer+Lagos",
     "aiGenerated": true,
+    "status": "hidden",
     "seoScore": 78,
     "readabilityScore": 85,
     "seoMetrics": {
@@ -74,6 +75,7 @@
     "coverImageAlt": "Female Education Barriers Lagos: How to Empower Girls",
     "ogImage": "/api/og-image?title=Female+Education+Barriers+Lagos%3A+How+to+Empower+Girls&category=guide&author=Amara+Okafor&keyword=female+education+barriers+Lagos",
     "aiGenerated": true,
+    "status": "hidden",
     "seoScore": 82,
     "readabilityScore": 88,
     "seoMetrics": {
@@ -130,6 +132,7 @@
     "coverImageAlt": "After School Programs in Lagos: Transforming the Lives of Vulnerable Children",
     "ogImage": "/api/og-image?title=After+School+Programs+in+Lagos%3A+Transforming+the+Lives+of+Vulnerable+Children&category=guide&author=Amara+Okafor&keyword=after+school+programs+Lagos",
     "aiGenerated": true,
+    "status": "hidden",
     "seoScore": 82,
     "readabilityScore": 88,
     "seoMetrics": {
@@ -190,6 +193,7 @@
     "coverImage": "/api/post-cover?title=Scholarship+Programs+Lagos%3A+Empowering+Future+Leaders&category=guide&keyword=scholarship+programs+Lagos&keywords=scholarship+programs+Lagos%2Cfree+education+Lagos%2Cschool+fees+Nigeria&preferred=https%3A%2F%2Fapi.openverse.org%2Fv1%2Fimages%2F9ac561f3-497a-4733-a85d-d4cc74fac315%2Fthumb%2F",
     "coverImageAlt": "Scholarship Programs Lagos: Empowering Future Leaders",
     "aiGenerated": true,
+    "status": "hidden",
     "seoScore": 95,
     "readabilityScore": 85,
     "seoMetrics": {
@@ -244,6 +248,7 @@
     "coverImage": "/api/post-cover?title=Beyond+Protection%3A+How+Lagos+Children+Are+Rewriting+Their+Own+Stories&category=insight&keyword=child+protection+Nigeria&keywords=child+protection+Nigeria%2Cvulnerable+children+Lagos%2Cnonprofit+Nigeria&preferred=https%3A%2F%2Fapi.openverse.org%2Fv1%2Fimages%2Fd9485997-c2e2-49f0-be2b-969dd8eb73ca%2Fthumb%2F",
     "coverImageAlt": "Beyond Protection: How Lagos Children Are Rewriting Their Own Stories",
     "aiGenerated": true,
+    "status": "hidden",
     "seoScore": 85,
     "readabilityScore": 90,
     "ogImage": "/api/og-image?title=Beyond+Protection%3A+How+Lagos+Children+Are+Rewriting+Their+Own+Stories&category=insight&author=Bolaji+Agunbiade&keyword=child+protection+Nigeria",

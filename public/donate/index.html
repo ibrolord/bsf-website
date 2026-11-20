@@ -533,7 +533,7 @@
             </div>
 
             <div class="field">
-              <label for="donor-email">Email (for receipt) *</label>
+              <label for="donor-email">Email (for payment receipt) *</label>
               <input type="email" id="donor-email" placeholder="you@example.com" required autocomplete="email">
             </div>
 
@@ -609,7 +609,7 @@
             </div>
             <div>
               <div class="alt-card__title">PayPal</div>
-              <div class="alt-card__sub">Best for diaspora donors (US, UK, Canada, EU)</div>
+              <div class="alt-card__sub">Best for donors outside Nigeria (US, UK, Canada, EU). These gifts go to the Nigerian foundation and don't get a Canadian tax receipt.</div>
             </div>
           </div>
           <p class="alt-card__desc">Send from your PayPal balance or linked card. No Nigerian bank account needed. Ideal for international supporters.</p>
@@ -657,22 +657,9 @@
               <div class="alt-card__sub">For donors who prefer traditional bank transfers</div>
             </div>
           </div>
-          <p class="alt-card__desc">Transfer directly to our account. Works with any Nigerian bank app or international wire.</p>
+          <p class="alt-card__desc">For bank transfer details, please email us and we'll send them to you.</p>
 
-          <div class="alt-card__detail">
-            <span class="alt-card__detail-label">Bank</span>
-            <span class="alt-card__detail-value">GTBank</span>
-          </div>
-          <div class="alt-card__detail">
-            <span class="alt-card__detail-label">Account Name</span>
-            <span class="alt-card__detail-value">Big Sister Foundation</span>
-          </div>
-          <div class="alt-card__detail">
-            <span class="alt-card__detail-label">Account Number</span>
-            <span class="alt-card__detail-value">0123456789</span>
-          </div>
-
-          <a href="mailto:hello@thebigsisterfoundation.org?subject=Bank%20Transfer%20Confirmation&body=Hi%20BSF%2C%20I%20just%20made%20a%20bank%20transfer.%20Please%20confirm%20and%20allocate%20to%3A%20" class="alt-card__cta alt-card__cta--wa">Confirm via Email</a>
+          <a href="mailto:hello@thebigsisterfoundation.org?subject=Bank%20Transfer%20Details" class="alt-card__cta alt-card__cta--wa">Email hello@thebigsisterfoundation.org</a>
           <p class="alt-card__note">After transferring, send us an email with the amount and which fund/goal to allocate. We'll log it on the ledger.</p>
         </div>
 
@@ -747,6 +734,7 @@
             <li><a href="/signin/">Sign In</a></li>
           </ul>
           <p class="footer__copy">&copy; 2026 Big Sister Foundation. All rights reserved.</p>
+          <p class="footer__notice" style="font-size:0.72rem;line-height:1.5;opacity:0.5;max-width:36rem;margin:0.5rem 0 0 auto;">Big Sister Foundation is run by Big Sister Community Support Foundation (Incorporated Trustees, Nigeria, CAC IT 9933218). It is not a Canadian registered charity, and gifts made on this site do not get Canadian tax receipts. <a href="/canada/" style="color:inherit;text-decoration:underline;">About our Canadian not-for-profit</a>.</p>
         </div>
       </div>
     </div>
@@ -1375,7 +1363,7 @@
         document.getElementById('success-ref').textContent = ref;
         document.getElementById('success-detail').textContent =
           fmt(amount) + ' to ' + fundLabel + ' has been recorded on the public ledger. ' +
-          'You\u2019ll receive an email receipt from Paystack. Your gift reference is above \u2014 you can use it to find your transaction on the ledger.';
+          'You\u2019ll receive an email payment receipt from Paystack. Your gift reference is above \u2014 you can use it to find your transaction on the ledger.';
         document.getElementById('success-overlay').classList.add('is-visible');
       }
 
