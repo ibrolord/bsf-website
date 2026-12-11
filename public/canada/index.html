@@ -252,6 +252,42 @@
           <p>Our work in Nigeria is carried out through Big Sister Community Support Foundation (Incorporated Trustees, CAC IT 9933218, Lagos) under a written agreement, with the Canadian board keeping control of how its money is used. Gifts made elsewhere on this website go to the Nigerian foundation, not to Big Sister Global Foundation.</p>
         </div>
 
+        <div class="c-section" id="founding-supporters">
+          <h2>Become a founding supporter</h2>
+          <p>We're not ready to accept donations yet, but if you'd like to hear when Big Sister Global Foundation can start accepting gifts in Canada, leave your email below.</p>
+          
+          <div id="form-container">
+            <form id="supporter-form" style="max-width: 480px; margin-top: 1.5rem;">
+              <div style="margin-bottom: 1rem;">
+                <label for="supporter-name" style="display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.4rem;">First name <span style="font-weight: 400; color: rgba(58,42,31,0.5);">(optional)</span></label>
+                <input type="text" id="supporter-name" name="name" autocomplete="given-name" placeholder="Your first name" style="width: 100%; padding: 0.75rem 1rem; border: 1.5px solid rgba(58,42,31,0.15); border-radius: 8px; font-family: inherit; font-size: 0.95rem; transition: border-color 0.3s;">
+              </div>
+              
+              <div style="margin-bottom: 1rem;">
+                <label for="supporter-email" style="display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.4rem;">Email <span style="color: var(--terra);">*</span></label>
+                <input type="email" id="supporter-email" name="email" required autocomplete="email" placeholder="you@example.com" style="width: 100%; padding: 0.75rem 1rem; border: 1.5px solid rgba(58,42,31,0.15); border-radius: 8px; font-family: inherit; font-size: 0.95rem; transition: border-color 0.3s;">
+              </div>
+              
+              <div style="margin-bottom: 1.5rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.9rem;">
+                  <input type="checkbox" id="supporter-consent" name="consent" style="width: 18px; height: 18px; accent-color: var(--green); cursor: pointer;">
+                  <span>I'd like to hear updates about the foundation</span>
+                </label>
+              </div>
+              
+              <p style="font-size: 0.8rem; color: rgba(58,42,31,0.55); line-height: 1.5; margin-bottom: 1.25rem;">We'll only use your email to let you know when we can accept gifts. See our <a href="/privacy/" style="text-decoration: underline; color: inherit;">privacy policy</a>.</p>
+              
+              <button type="submit" id="supporter-submit" style="display: inline-flex; align-items: center; padding: 0.75rem 1.75rem; background: var(--green); color: var(--cream); border: none; border-radius: 100px; font-family: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: transform 0.3s, opacity 0.3s;">Submit</button>
+            </form>
+            
+            <div id="success-message" style="display: none; text-align: center; padding: 2rem 1rem;">
+              <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(45,94,64,0.1); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--green);">✓</div>
+              <h3 style="margin-bottom: 0.5rem; color: var(--green);">Thank you!</h3>
+              <p style="max-width: 400px; margin: 0 auto; color: rgba(58,42,31,0.7); font-size: 0.95rem; line-height: 1.6;">We'll reach out when the foundation is ready to accept gifts in Canada.</p>
+            </div>
+          </div>
+        </div>
+
         <div class="c-section">
           <h2>Contact</h2>
           <p><a href="mailto:bolajiagunbiade1@gmail.com">bolajiagunbiade1@gmail.com</a></p>
@@ -291,6 +327,13 @@
   </footer>
 
   <div class="nav__backdrop" id="nav-backdrop"></div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  
+  <!-- Anti-spam -->
+  <script src="/shared/bsf-antispam.js"></script>
 
   <script>
     (function() {
@@ -346,6 +389,86 @@
       navLinks.querySelectorAll('a').forEach(function(link) {
         link.addEventListener('click', closeMenu);
       });
+
+      /* ── Firebase init ── */
+      firebase.initializeApp({
+        apiKey: "AIzaSyCwos6XR9-uqAf_Esmh2K_hJoLxq4gnEuU",
+        authDomain: "big-sister-foundation.firebaseapp.com",
+        projectId: "big-sister-foundation",
+        storageBucket: "big-sister-foundation.firebasestorage.app",
+        messagingSenderId: "778723584560",
+        appId: "1:778723584560:web:7499944c30001e7fcf5bf5"
+      });
+      var db = firebase.firestore();
+
+      /* ── Anti-spam protection ── */
+      BSFAntiSpam.protect('supporter-form');
+
+      /* ── Founding supporter form ── */
+      var supporterForm = document.getElementById('supporter-form');
+      var supporterSubmit = document.getElementById('supporter-submit');
+      var formContainer = document.getElementById('form-container');
+
+      if (supporterForm) {
+        supporterForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+
+          if (!BSFAntiSpam.check('supporter-form')) {
+            return;
+          }
+
+          var emailField = document.getElementById('supporter-email');
+          var nameField = document.getElementById('supporter-name');
+          var consentField = document.getElementById('supporter-consent');
+
+          var email = emailField.value.trim().toLowerCase();
+          if (!email) {
+            emailField.style.borderColor = '#c0392b';
+            return;
+          }
+
+          supporterSubmit.disabled = true;
+          supporterSubmit.textContent = 'Submitting...';
+          supporterSubmit.style.opacity = '0.6';
+
+          var data = {
+            email: email,
+            name: nameField.value.trim() || null,
+            consent: consentField.checked,
+            source: 'canada-page',
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          };
+
+          db.collection('founding_supporters').add(data)
+            .then(function() {
+              document.getElementById('supporter-form').style.display = 'none';
+              document.getElementById('success-message').style.display = 'block';
+            })
+            .catch(function(err) {
+              console.error('Error saving supporter:', err);
+              alert('Something went wrong. Please try again or email us at bolajiagunbiade1@gmail.com');
+              supporterSubmit.disabled = false;
+              supporterSubmit.textContent = 'Submit';
+              supporterSubmit.style.opacity = '1';
+            });
+        });
+
+        // Clear error styling on input
+        var inputs = supporterForm.querySelectorAll('input');
+        inputs.forEach(function(input) {
+          input.addEventListener('input', function() {
+            input.style.borderColor = 'rgba(58,42,31,0.15)';
+          });
+          input.addEventListener('focus', function() {
+            input.style.borderColor = 'var(--green)';
+          });
+          input.addEventListener('blur', function() {
+            if (!input.classList.contains('is-invalid')) {
+              input.style.borderColor = 'rgba(58,42,31,0.15)';
+            }
+          });
+        });
+      }
     })();
   </script>
 
