@@ -348,6 +348,12 @@ service cloud.firestore {
       allow read: if true;
       allow write: if isAdmin() || isSuperAdmin();
     }
+    match /founding_supporters/{docId} {
+      allow create: if request.resource.data.email is string
+        && request.resource.data.email.size() < 200
+        && request.resource.data.keys().hasOnly(['email','name','consent','source','createdAt']);
+      allow read, update, delete: if hasAnyRole();
+    }
 
     // ── Deny everything else ──
     match /{document=**} {
